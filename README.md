@@ -4,7 +4,7 @@
 
 **提交截止：2026年11月18日 23:59（北京时间）**
 
-当前已完成第1至4章。4幅图共308个亚像素角点用于30 mm基础标定，复算的总体重投影RMSE为0.174462 px，与标定返回值一致；第4章已完成去畸变、局部对照和直线性验证。
+报告包含角点检测、基础标定、误差评估、去畸变、模型对比与子集稳定性六章。30 mm 四图 M1 标定使用 308 个角点，总体重投影 RMSE 为 0.174462 px。
 
 ## 实验数据与技术方案
 
@@ -47,7 +47,7 @@
 | 杨晓芳 | 无畸变、径向、径向加切向三类模型的参数、误差及校正效果对比 | `compare_models.py` | 第5章 | 11月12日至13日 |
 | 郑周锐 | 三图子集与四图全量标定对比；参数稳定性分析与结果归纳 | `subset_stability.py` | 第6章 | 11月14日至15日 |
 
-各成员负责对应模块的代码、实验与报告，按表中顺序交付。11月16日至17日完成内容复核与讲解准备。`detect_corners.py`、`calibrate.py` 和 `evaluate.py` 已实现。
+表中列出项目原定分工与实验顺序。
 
 ## 模块接口与实验规范
 
@@ -73,7 +73,7 @@
 
 ## 运行记录
 
-各模块完成后补充实际入口、依赖版本及输出位置。
+在仓库根目录按下表顺序运行。依赖安装命令见下文。
 
 | 模块 | 运行命令 | 主要输出 |
 |---|---|---|
@@ -81,8 +81,8 @@
 | 基础标定 | `python code/calibrate.py` | `code/results/calibration/` 中的30 mm与60 mm标定参数 |
 | 误差评估 | `python code/evaluate.py` | `code/results/evaluation/` 中的逐点残差、逐图和区域统计、RMSE核对及结果图 |
 | 去畸变 | `python code/undistort.py` | `code/results/undistortion/`：去畸变图、原图/校正图对照、局部图、角点坐标和直线性统计 |
-| 模型对比 | 待补充 | 各模型参数、误差和校正效果 |
-| 子集稳定性 | 待补充 | 各图像组合参数、误差与变化分析 |
+| 模型对比 | `python code/compare_models.py` | `code/results/model_comparison/`：模型参数、重投影误差、直线拟合与模型选择配置 |
+| 子集稳定性 | `python code/subset_stability.py` | `code/results/subset_stability/`：组合统计、内外参、焦距及主点变化图 |
 
 ## 提交要求
 
@@ -131,3 +131,7 @@ pooled = rmse_px(np.concatenate([view.distances for view in views]))
 ```
 
 第4章可沿用 30 mm 基础参数中的 K 和 dist_coeffs，以及 corners.npz 的 image_points_refined 和 pattern_size，以同一批角点比较校正前后的直线性。
+
+## 第6章结果
+
+第6章读取第1章的亚像素角点和第5章保存的 M1 配置。组合编号对应原始文件名中的图像编号。输出 `summary.csv` 保存训练 RMSE、内参与自由畸变系数，以及相对四图结果的焦距和主点变化。`fits.json` 保存每组模型的内外参、参与图像与逐图训练 RMSE。
